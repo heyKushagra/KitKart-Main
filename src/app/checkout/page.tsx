@@ -86,7 +86,7 @@ export default function Checkout() {
       setDiscountAmount(subtotal * 0.05);
       showToast("success", "Coupon applied successfully!");
     } else if (code === "KISHKUSH") {
-      setDiscountAmount(subtotal * 0.100);
+      setDiscountAmount(subtotal);
       showToast("success", "Coupon applied successfully!");
     } else {
       setDiscountAmount(0);
