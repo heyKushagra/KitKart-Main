@@ -8,7 +8,7 @@ import Preloader from "@/components/Preloader";
 export const metadata: Metadata = {
   title: "KitKart – Premium Sports Jerseys | Wear The Game",
   description: "Premium quality sports jerseys crafted for fans who expect more than just merchandise. Shop football, cricket & international jerseys.",
-   openGraph: {
+  openGraph: {
     title: "KitKart | Football & Cricket Store",
     description:
       "Shop football and cricket jerseys, football boots and sportswear at KitKart.",
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     siteName: "KitKart",
     images: [
       {
-        url: "/og-image.jpg",
+        url: "/assets/og-image.jpg",
         width: 1200,
         height: 630,
         alt: "KitKart Sportswear",

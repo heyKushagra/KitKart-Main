@@ -77,7 +77,7 @@ export default function ContactClient() {
             </div>
             <h3 className="card-title">Email Support</h3>
             <p className="card-desc">For order updates, bulk queries, and formal requests.</p>
-            <span className="card-link-text">support.house25@gmail.com</span>
+            <span className="card-link-text">support@kitkart.net</span>
           </a>
 
           {/* Reach Us / Support Card */}
