@@ -103,7 +103,7 @@ export default function CategoriesClient() {
           {/* CATEGORY CARD: ACCESSORIES */}
           <Link href="/shop?category=Socks" className="category-item-card" id="category-accessories">
             <div className="card-image-wrapper">
-              <img src="/assets/football_kit.png" alt="Accessories Collection" />
+              <img src="/assets/accessories.jpeg" alt="Accessories Collection" />
               <div className="card-image-overlay"></div>
             </div>
             <div className="card-content">
