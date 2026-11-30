@@ -541,7 +541,7 @@ export default function Home() {
             </div>
             <div className="community-images">
               <div className="community-img-wrap">
-                <img src="/assets/boots.png" alt="Community" />
+                <img src="/assets/b2.jpeg" alt="Community" />
               </div>
               <div className="community-img-wrap">
                 <img src="/assets/jerseyBG.jpg" alt="Community" />
