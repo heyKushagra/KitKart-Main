@@ -42,6 +42,7 @@ const LOCAL_PRODUCTS: Product[] = [
 const CATEGORIES = [
   "All Products",
   "Football",
+  "Jackets",
   "Player Version",
   "Fan Version",
   "Retro Version",
@@ -49,7 +50,7 @@ const CATEGORIES = [
   "Football Boots",
   "Shin Guard",
   "Socks",
-  "Cricket",
+  "Others",
   "Oversized T Shirt"
 ];
 
