@@ -773,6 +773,245 @@ h6 {
 }
 
 /* ==========================================================================
+   Winter Collection Strip
+   ========================================================================== */
+.winter-strip {
+  position: relative;
+  overflow: hidden;
+  padding: 1.5rem 0;
+  background: linear-gradient(125deg, #0b1118 0%, #101822 48%, #17140d 100%);
+  border-top: 1px solid rgba(165, 216, 255, 0.16);
+  border-bottom: 1px solid rgba(197, 160, 89, 0.22);
+}
+
+.winter-strip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(186, 230, 253, 0.05) 45%,
+    rgba(197, 160, 89, 0.06) 55%,
+    transparent 80%
+  );
+  background-size: 200% 100%;
+  animation: winterShimmer 8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes winterShimmer {
+  0%, 100% {
+    background-position: 150% 0;
+  }
+  50% {
+    background-position: -50% 0;
+  }
+}
+
+.winter-strip-bg-glow {
+  position: absolute;
+  top: -60%;
+  left: 12%;
+  width: 340px;
+  height: 220px;
+  background: radial-gradient(circle, rgba(147, 197, 253, 0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.winter-strip-flakes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.winter-bg-flake {
+  position: absolute;
+  color: rgba(186, 230, 253, 0.08);
+}
+
+.winter-bg-flake.flake-1 {
+  width: 110px;
+  height: 110px;
+  right: 8%;
+  top: -22px;
+  animation: winterSlowSpin 28s linear infinite;
+}
+
+.winter-bg-flake.flake-2 {
+  width: 64px;
+  height: 64px;
+  left: 3%;
+  bottom: -18px;
+  animation: winterSlowSpin 22s linear infinite reverse;
+}
+
+@keyframes winterSlowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.winter-strip-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-6);
+}
+
+.winter-strip-left {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+}
+
+.winter-icon-badge {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, rgba(186, 230, 253, 0.14), rgba(197, 160, 89, 0.12));
+  border: 1px solid rgba(186, 230, 253, 0.28);
+  color: #bae6fd;
+  box-shadow: 0 0 24px rgba(147, 197, 253, 0.14);
+}
+
+.winter-icon-badge svg {
+  width: 26px;
+  height: 26px;
+  animation: winterSlowSpin 18s linear infinite;
+}
+
+.winter-strip-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.winter-strip-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--ff-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #bae6fd;
+  text-transform: uppercase;
+}
+
+.winter-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #bae6fd;
+  box-shadow: 0 0 8px #bae6fd;
+  animation: winterPulse 2s ease-in-out infinite;
+}
+
+@keyframes winterPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+}
+
+.winter-strip-title {
+  font-family: var(--ff-heading);
+  font-size: clamp(1.2rem, 2.2vw, 1.65rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  margin: 0;
+  background: linear-gradient(90deg, #ffffff 0%, #e0f2fe 50%, var(--clr-gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.winter-strip-sub {
+  font-size: 0.88rem;
+  color: var(--clr-text-secondary);
+  line-height: 1.45;
+  margin: 0;
+}
+
+.winter-strip-right {
+  flex-shrink: 0;
+}
+
+.winter-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.55rem 1.15rem;
+  border-radius: var(--r-full);
+  background: rgba(197, 160, 89, 0.1);
+  border: 1px solid rgba(197, 160, 89, 0.35);
+  color: var(--clr-gold);
+  font-family: var(--ff-heading);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.winter-status-pill svg {
+  width: 15px;
+  height: 15px;
+}
+
+@media (max-width: 768px) {
+  .winter-strip {
+    padding: 1.35rem 0;
+  }
+
+  .winter-strip-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-4);
+  }
+
+  .winter-strip-left {
+    align-items: flex-start;
+    gap: var(--sp-3);
+  }
+
+  .winter-icon-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+  }
+
+  .winter-icon-badge svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .winter-strip-sub {
+    font-size: 0.82rem;
+  }
+
+  .winter-status-pill {
+    padding: 0.45rem 1rem;
+    font-size: 0.76rem;
+  }
+}
+
+/* ==========================================================================
    Why Choose KitKart
    ========================================================================== */
 .features-section {

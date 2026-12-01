@@ -212,6 +212,64 @@ export default function Home() {
           </div>
         </div>
       </header>
+
+      {/* ===== WINTER COLLECTION STRIP ===== */}
+      <section className="winter-strip" aria-label="Winter Collection Announcement">
+        <div className="winter-strip-bg-glow" aria-hidden="true" />
+        <div className="winter-strip-flakes" aria-hidden="true">
+          <svg className="winter-bg-flake flake-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+            <line x1="12" y1="2" x2="12" y2="22" />
+            <line x1="2" y1="12" x2="22" y2="12" />
+            <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
+            <line x1="19.07" y1="4.93" x2="4.93" y2="19.07" />
+            <polyline points="9 4 12 7 15 4" />
+            <polyline points="9 20 12 17 15 20" />
+            <polyline points="4 9 7 12 4 15" />
+            <polyline points="20 9 17 12 20 15" />
+          </svg>
+          <svg className="winter-bg-flake flake-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+            <line x1="12" y1="2" x2="12" y2="22" />
+            <line x1="2" y1="12" x2="22" y2="12" />
+            <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
+            <line x1="19.07" y1="4.93" x2="4.93" y2="19.07" />
+          </svg>
+        </div>
+        <div className="container winter-strip-inner">
+          <div className="winter-strip-left">
+            <div className="winter-icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="12" y1="2" x2="12" y2="22" />
+                <line x1="2" y1="12" x2="22" y2="12" />
+                <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
+                <line x1="19.07" y1="4.93" x2="4.93" y2="19.07" />
+                <polyline points="9.5 4.5 12 7 14.5 4.5" />
+                <polyline points="9.5 19.5 12 17 14.5 19.5" />
+                <polyline points="4.5 9.5 7 12 4.5 14.5" />
+                <polyline points="19.5 9.5 17 12 19.5 14.5" />
+              </svg>
+            </div>
+            <div className="winter-strip-copy">
+              <div className="winter-strip-eyebrow">
+                <span className="winter-dot" aria-hidden="true" />
+                <span>SEASONAL DROP</span>
+              </div>
+              <h2 className="winter-strip-title">Winter Collection is on its way</h2>
+              <p className="winter-strip-sub">
+                Thermal kits, full-sleeve jerseys &amp; cold-weather pitch essentials — crafted for the freeze.
+              </p>
+            </div>
+          </div>
+          <div className="winter-strip-right">
+            <div className="winter-status-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+              </svg>
+              <span>Dropping Soon</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ===== WHY CHOOSE KITKART ===== */}
       <section className="section features-section">
         <div className="container">
