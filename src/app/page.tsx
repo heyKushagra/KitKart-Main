@@ -213,8 +213,189 @@ export default function Home() {
         </div>
       </header>
 
-      {/* ===== WINTER COLLECTION STRIP ===== */}
-      <section className="winter-strip" aria-label="Winter Collection Announcement">
+      {/* ===== CHRISTMAS SALE STRIP (23–30 DEC) ===== */}
+      <section className="xmas-strip" aria-label="Christmas Sale Announcement">
+        {/* Decorative warm fairy-light border */}
+        <div className="xmas-lights" aria-hidden="true">
+          <span className="xmas-bulb xmas-bulb-gold" />
+          <span className="xmas-bulb xmas-bulb-red" />
+          <span className="xmas-bulb xmas-bulb-green" />
+          <span className="xmas-bulb xmas-bulb-gold" />
+          <span className="xmas-bulb xmas-bulb-red" />
+          <span className="xmas-bulb xmas-bulb-green" />
+          <span className="xmas-bulb xmas-bulb-gold" />
+          <span className="xmas-bulb xmas-bulb-red" />
+          <span className="xmas-bulb xmas-bulb-green" />
+          <span className="xmas-bulb xmas-bulb-gold" />
+          <span className="xmas-bulb xmas-bulb-red" />
+          <span className="xmas-bulb xmas-bulb-green" />
+          <span className="xmas-bulb xmas-bulb-gold" />
+          <span className="xmas-bulb xmas-bulb-red" />
+          <span className="xmas-bulb xmas-bulb-green" />
+          <span className="xmas-bulb xmas-bulb-gold" />
+          <span className="xmas-bulb xmas-bulb-red" />
+          <span className="xmas-bulb xmas-bulb-green" />
+        </div>
+
+        {/* Ambient festive glows */}
+        <div className="xmas-glow xmas-glow-red" aria-hidden="true" />
+        <div className="xmas-glow xmas-glow-pine" aria-hidden="true" />
+        <div className="xmas-glow xmas-glow-gold" aria-hidden="true" />
+
+        {/* Subtle falling snowflakes */}
+        <div className="xmas-snow" aria-hidden="true">
+          <span className="xmas-snowdot s1" />
+          <span className="xmas-snowdot s2" />
+          <span className="xmas-snowdot s3" />
+          <span className="xmas-snowdot s4" />
+          <span className="xmas-snowdot s5" />
+          <span className="xmas-snowdot s6" />
+          <span className="xmas-snowdot s7" />
+          <span className="xmas-snowdot s8" />
+          <span className="xmas-snowdot s9" />
+          <span className="xmas-snowdot s10" />
+          <span className="xmas-snowdot s11" />
+          <span className="xmas-snowdot s12" />
+        </div>
+
+        {/* Subtle background festive icons */}
+        <div className="xmas-bg-icons" aria-hidden="true">
+          <svg className="xmas-bg-tree" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round">
+            <polygon points="12 2 15.5 7 13.5 7 17.5 13 15 13 19.5 19 4.5 19 9 13 6.5 13 10.5 7 8.5 7 12 2" />
+            <line x1="12" y1="19" x2="12" y2="22" />
+          </svg>
+          <svg className="xmas-bg-flake" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round">
+            <line x1="12" y1="2" x2="12" y2="22" />
+            <line x1="2" y1="12" x2="22" y2="12" />
+            <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
+            <line x1="19.07" y1="4.93" x2="4.93" y2="19.07" />
+            <polyline points="9 4 12 7 15 4" />
+            <polyline points="9 20 12 17 15 20" />
+            <polyline points="4 9 7 12 4 15" />
+            <polyline points="20 9 17 12 20 15" />
+          </svg>
+        </div>
+
+        {/* Main Strip Content */}
+        <div className="container xmas-strip-inner">
+          <div className="xmas-strip-left">
+            <div className="xmas-icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                <polygon points="12 2 15 7.5 13 7.5 17 13.5 14.5 13.5 19 19 5 19 9.5 13.5 7 13.5 11 7.5 9 7.5 12 2" />
+                <line x1="12" y1="19" x2="12" y2="22" />
+                <line x1="9.5" y1="22" x2="14.5" y2="22" />
+              </svg>
+              <span className="xmas-star-dot" />
+            </div>
+
+            <div className="xmas-strip-copy">
+              <div className="xmas-strip-eyebrow">
+                <span className="xmas-live-dot" aria-hidden="true" />
+                <span>CHRISTMAS SALE</span>
+                <span className="xmas-date-chip">23RD – 30TH DEC</span>
+              </div>
+              <h2 className="xmas-strip-title">
+                Get Master Jerseys at <span className="xmas-title-accent">Unbeatable Prices</span>
+              </h2>
+              <p className="xmas-strip-sub">
+                Unwrap festive matchday deals — limited-time Christmas bundle pricing on Master Jerseys.
+              </p>
+            </div>
+          </div>
+
+          <div className="xmas-strip-deals">
+            <Link href="/shop?category=Master%20Version" className="xmas-deal-card">
+              <span className="xmas-deal-qty">1 Jersey</span>
+              <span className="xmas-deal-price">₹349</span>
+              <span className="xmas-deal-note">Only</span>
+            </Link>
+
+            <Link href="/shop?category=Master%20Version" className="xmas-deal-card">
+              <span className="xmas-deal-qty">2 Jerseys</span>
+              <span className="xmas-deal-price">₹699</span>
+              <span className="xmas-deal-note">Only</span>
+            </Link>
+
+            <Link href="/shop?category=Master%20Version" className="xmas-deal-card xmas-deal-featured">
+              <span className="xmas-best-tag">Best Value</span>
+              <span className="xmas-deal-qty">3 Jerseys</span>
+              <span className="xmas-deal-price">₹999</span>
+              <span className="xmas-deal-note">Only</span>
+            </Link>
+          </div>
+
+          <div className="xmas-strip-right">
+            <Link href="/shop?category=Master%20Version" className="xmas-cta-btn">
+              <span>Shop Sale</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </Link>
+          </div>
+        </div>
+
+        {/* Complete Bottom Festive Ticker */}
+        <div className="xmas-marquee" aria-hidden="true">
+          <div className="xmas-marquee-track">
+            <div className="xmas-marquee-group">
+              <span>Merry Christmas Sale</span>
+              <i className="xmas-sep">✦</i>
+              <span>23rd – 30th December</span>
+              <i className="xmas-sep">✦</i>
+              <span>Master Jerseys at Unbeatable Prices</span>
+              <i className="xmas-sep">✦</i>
+              <span>1 Jersey @ ₹349</span>
+              <i className="xmas-sep">✦</i>
+              <span>2 Jerseys @ ₹699</span>
+              <i className="xmas-sep">✦</i>
+              <span>3 Jerseys @ ₹999 Only</span>
+              <i className="xmas-sep">✦</i>
+              <span>Merry Christmas Sale</span>
+              <i className="xmas-sep">✦</i>
+              <span>23rd – 30th December</span>
+              <i className="xmas-sep">✦</i>
+              <span>Master Jerseys at Unbeatable Prices</span>
+              <i className="xmas-sep">✦</i>
+              <span>1 Jersey @ ₹349</span>
+              <i className="xmas-sep">✦</i>
+              <span>2 Jerseys @ ₹699</span>
+              <i className="xmas-sep">✦</i>
+              <span>3 Jerseys @ ₹999 Only</span>
+              <i className="xmas-sep">✦</i>
+            </div>
+            <div className="xmas-marquee-group">
+              <span>Merry Christmas Sale</span>
+              <i className="xmas-sep">✦</i>
+              <span>23rd – 30th December</span>
+              <i className="xmas-sep">✦</i>
+              <span>Master Jerseys at Unbeatable Prices</span>
+              <i className="xmas-sep">✦</i>
+              <span>1 Jersey @ ₹349</span>
+              <i className="xmas-sep">✦</i>
+              <span>2 Jerseys @ ₹699</span>
+              <i className="xmas-sep">✦</i>
+              <span>3 Jerseys @ ₹999 Only</span>
+              <i className="xmas-sep">✦</i>
+              <span>Merry Christmas Sale</span>
+              <i className="xmas-sep">✦</i>
+              <span>23rd – 30th December</span>
+              <i className="xmas-sep">✦</i>
+              <span>Master Jerseys at Unbeatable Prices</span>
+              <i className="xmas-sep">✦</i>
+              <span>1 Jersey @ ₹349</span>
+              <i className="xmas-sep">✦</i>
+              <span>2 Jerseys @ ₹699</span>
+              <i className="xmas-sep">✦</i>
+              <span>3 Jerseys @ ₹999 Only</span>
+              <i className="xmas-sep">✦</i>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== WINTER COLLECTION STRIP (Commented out — re-enable after Christmas Sale) ===== */}
+      {/* <section className="winter-strip" aria-label="Winter Collection Announcement">
         <div className="winter-strip-bg-glow" aria-hidden="true" />
         <div className="winter-strip-flakes" aria-hidden="true">
           <svg className="winter-bg-flake flake-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -268,7 +449,7 @@ export default function Home() {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* ===== WHY CHOOSE KITKART ===== */}
       <section className="section features-section">

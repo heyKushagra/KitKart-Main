@@ -773,6 +773,602 @@ h6 {
 }
 
 /* ==========================================================================
+   Christmas Sale Strip (23–30 Dec)
+   ========================================================================== */
+.xmas-strip {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(120deg, #1b070a 0%, #0d1d16 48%, #1c1308 100%);
+  border-top: 1px solid rgba(239, 68, 68, 0.35);
+  border-bottom: 1px solid rgba(197, 160, 89, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 14px 40px rgba(0, 0, 0, 0.45);
+}
+
+.xmas-strip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 18%,
+    rgba(239, 68, 68, 0.06) 40%,
+    rgba(197, 160, 89, 0.09) 52%,
+    rgba(52, 211, 153, 0.05) 64%,
+    transparent 82%
+  );
+  background-size: 220% 100%;
+  animation: xmasShimmer 9s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes xmasShimmer {
+  0%, 100% {
+    background-position: 150% 0;
+  }
+  50% {
+    background-position: -50% 0;
+  }
+}
+
+/* Warm fairy-light garland along the top */
+.xmas-lights {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  width: 100%;
+  height: 12px;
+  padding: 0 12px;
+  border-bottom: 1px dashed rgba(197, 160, 89, 0.18);
+  pointer-events: none;
+}
+
+.xmas-bulb {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  animation: xmasTwinkle 2.4s ease-in-out infinite;
+}
+
+.xmas-bulb-gold {
+  background: #fde047;
+  box-shadow: 0 0 8px 1px rgba(253, 224, 71, 0.85), 0 0 16px rgba(197, 160, 89, 0.55);
+  animation-delay: 0s;
+}
+
+.xmas-bulb-red {
+  background: #fb7185;
+  box-shadow: 0 0 8px 1px rgba(239, 68, 68, 0.9), 0 0 16px rgba(239, 68, 68, 0.55);
+  animation-delay: 0.8s;
+}
+
+.xmas-bulb-green {
+  background: #6ee7b7;
+  box-shadow: 0 0 8px 1px rgba(52, 211, 153, 0.85), 0 0 16px rgba(16, 185, 129, 0.5);
+  animation-delay: 1.6s;
+}
+
+@keyframes xmasTwinkle {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.38;
+    transform: scale(0.75);
+  }
+}
+
+/* Ambient festive glows */
+.xmas-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(42px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.xmas-glow-red {
+  top: -50px;
+  left: 4%;
+  width: 260px;
+  height: 180px;
+  background: rgba(220, 38, 38, 0.22);
+}
+
+.xmas-glow-pine {
+  bottom: -40px;
+  left: 40%;
+  width: 300px;
+  height: 160px;
+  background: rgba(16, 185, 129, 0.16);
+}
+
+.xmas-glow-gold {
+  top: -30px;
+  right: 8%;
+  width: 260px;
+  height: 180px;
+  background: rgba(197, 160, 89, 0.2);
+}
+
+/* Gentle falling snow particles */
+.xmas-snow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.xmas-snowdot {
+  position: absolute;
+  top: -10px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.65);
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.45);
+  animation: xmasFall linear infinite;
+}
+
+.xmas-snowdot.s1  { left: 4%;  width: 3px; height: 3px; animation-duration: 7.5s; animation-delay: 0s; opacity: 0.55; }
+.xmas-snowdot.s2  { left: 12%; width: 5px; height: 5px; animation-duration: 10s;  animation-delay: -2s; opacity: 0.4; }
+.xmas-snowdot.s3  { left: 21%; width: 3px; height: 3px; animation-duration: 8.5s; animation-delay: -5s; opacity: 0.5; }
+.xmas-snowdot.s4  { left: 30%; width: 4px; height: 4px; animation-duration: 11s;  animation-delay: -1s; opacity: 0.35; }
+.xmas-snowdot.s5  { left: 39%; width: 3px; height: 3px; animation-duration: 7s;   animation-delay: -4s; opacity: 0.6; }
+.xmas-snowdot.s6  { left: 48%; width: 5px; height: 5px; animation-duration: 9.5s; animation-delay: -6s; opacity: 0.35; }
+.xmas-snowdot.s7  { left: 57%; width: 3px; height: 3px; animation-duration: 8s;   animation-delay: -3s; opacity: 0.5; }
+.xmas-snowdot.s8  { left: 66%; width: 4px; height: 4px; animation-duration: 10.5s;animation-delay: -7s; opacity: 0.45; }
+.xmas-snowdot.s9  { left: 74%; width: 3px; height: 3px; animation-duration: 7.8s; animation-delay: -1.5s; opacity: 0.55; }
+.xmas-snowdot.s10 { left: 82%; width: 5px; height: 5px; animation-duration: 9.2s; animation-delay: -4.5s; opacity: 0.4; }
+.xmas-snowdot.s11 { left: 90%; width: 3px; height: 3px; animation-duration: 8.2s; animation-delay: -2.8s; opacity: 0.5; }
+.xmas-snowdot.s12 { left: 96%; width: 4px; height: 4px; animation-duration: 11.5s;animation-delay: -5.5s; opacity: 0.35; }
+
+@keyframes xmasFall {
+  0% {
+    transform: translateY(-10px) translateX(0);
+  }
+  50% {
+    transform: translateY(165px) translateX(8px);
+  }
+  100% {
+    transform: translateY(340px) translateX(-4px);
+  }
+}
+
+/* Subtle background festive silhouettes */
+.xmas-bg-icons {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.xmas-bg-tree {
+  position: absolute;
+  left: 1%;
+  bottom: 18px;
+  width: 96px;
+  height: 96px;
+  color: rgba(52, 211, 153, 0.08);
+}
+
+.xmas-bg-flake {
+  position: absolute;
+  right: 2%;
+  top: 6px;
+  width: 112px;
+  height: 112px;
+  color: rgba(253, 230, 138, 0.08);
+  animation: winterSlowSpin 30s linear infinite;
+}
+
+/* Main strip inner layout */
+.xmas-strip-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-6);
+  padding-top: 1.45rem;
+  padding-bottom: 1.45rem;
+}
+
+.xmas-strip-left {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  min-width: 0;
+  flex: 1 1 360px;
+}
+
+.xmas-icon-badge {
+  position: relative;
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, rgba(220, 38, 38, 0.28), rgba(16, 185, 129, 0.18));
+  border: 1px solid rgba(197, 160, 89, 0.45);
+  color: #fde68a;
+  box-shadow: 0 0 28px rgba(220, 38, 38, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.xmas-icon-badge svg {
+  width: 28px;
+  height: 28px;
+}
+
+.xmas-star-dot {
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fef08a;
+  box-shadow: 0 0 10px 2px rgba(254, 240, 138, 0.9);
+  animation: xmasTwinkle 1.8s ease-in-out infinite;
+}
+
+.xmas-strip-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.xmas-strip-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: var(--ff-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: #fda4af;
+  text-transform: uppercase;
+}
+
+.xmas-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ef4444;
+  box-shadow: 0 0 10px #ef4444;
+  animation: winterPulse 1.6s ease-in-out infinite;
+}
+
+.xmas-date-chip {
+  padding: 2px 9px;
+  border-radius: var(--r-full);
+  background: rgba(197, 160, 89, 0.16);
+  border: 1px solid rgba(197, 160, 89, 0.42);
+  color: #f3d68a;
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+.xmas-strip-title {
+  font-family: var(--ff-heading);
+  font-size: clamp(1.22rem, 2vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  color: #ffffff;
+  margin: 0;
+}
+
+.xmas-title-accent {
+  background: linear-gradient(90deg, #fde68a 0%, var(--clr-gold) 55%, #fda4af 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.xmas-strip-sub {
+  font-size: 0.85rem;
+  color: #cbd5d1;
+  line-height: 1.45;
+  margin: 0;
+}
+
+/* Bundle Pricing Cards */
+.xmas-strip-deals {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(98px, 1fr));
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.xmas-deal-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 14px 10px;
+  border-radius: 14px;
+  background: rgba(11, 15, 13, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  text-align: center;
+  transition: transform var(--t-fast), border-color var(--t-fast), box-shadow var(--t-fast);
+}
+
+.xmas-deal-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(197, 160, 89, 0.65);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35), 0 0 16px rgba(197, 160, 89, 0.18);
+}
+
+.xmas-deal-featured {
+  background: linear-gradient(155deg, rgba(185, 28, 28, 0.32) 0%, rgba(197, 160, 89, 0.22) 100%);
+  border: 1px solid rgba(234, 179, 8, 0.72);
+  box-shadow: 0 0 24px rgba(220, 38, 38, 0.22), 0 0 18px rgba(197, 160, 89, 0.18);
+}
+
+.xmas-deal-featured:hover {
+  border-color: #fde68a;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4), 0 0 24px rgba(234, 179, 8, 0.35);
+}
+
+.xmas-best-tag {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2px 8px;
+  border-radius: var(--r-full);
+  background: linear-gradient(90deg, #dc2626, #c5a059);
+  color: #ffffff;
+  font-family: var(--ff-heading);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+
+.xmas-deal-qty {
+  font-family: var(--ff-heading);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #d1d5db;
+  white-space: nowrap;
+}
+
+.xmas-deal-price {
+  font-family: var(--ff-heading);
+  font-size: 1.38rem;
+  font-weight: 700;
+  line-height: 1.18;
+  color: #fde68a;
+  margin-top: 2px;
+}
+
+.xmas-deal-featured .xmas-deal-price {
+  color: #ffffff;
+  text-shadow: 0 0 14px rgba(253, 224, 71, 0.35);
+}
+
+.xmas-deal-note {
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #9ca3af;
+  margin-top: 1px;
+}
+
+.xmas-deal-featured .xmas-deal-note {
+  color: #fde68a;
+}
+
+/* CTA button */
+.xmas-strip-right {
+  flex-shrink: 0;
+}
+
+.xmas-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0.8rem 1.45rem;
+  border-radius: var(--r-full);
+  background: linear-gradient(135deg, #e11d48 0%, #b91c1c 48%, #c5a059 100%);
+  color: #ffffff;
+  font-family: var(--ff-heading);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border: 1px solid rgba(253, 230, 138, 0.45);
+  box-shadow: 0 8px 24px rgba(185, 28, 28, 0.32);
+  transition: transform var(--t-fast), box-shadow var(--t-fast), filter var(--t-fast);
+}
+
+.xmas-cta-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow: 0 12px 28px rgba(185, 28, 28, 0.42), 0 0 18px rgba(197, 160, 89, 0.32);
+}
+
+.xmas-cta-btn svg {
+  width: 15px;
+  height: 15px;
+  transition: transform var(--t-fast);
+}
+
+.xmas-cta-btn:hover svg {
+  transform: translateX(3px);
+}
+
+/* Bottom scrolling festive marquee */
+.xmas-marquee {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  border-top: 1px solid rgba(197, 160, 89, 0.22);
+  background: rgba(7, 11, 9, 0.72);
+  padding: 7px 0;
+}
+
+.xmas-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: xmasMarquee 52s linear infinite;
+}
+
+.xmas-marquee:hover .xmas-marquee-track {
+  animation-play-state: paused;
+}
+
+.xmas-marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-right: 20px;
+  font-family: var(--ff-heading);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #e5e7eb;
+  white-space: nowrap;
+}
+
+.xmas-sep {
+  font-style: normal;
+  color: #f59e0b;
+  font-size: 0.72rem;
+}
+
+@keyframes xmasMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 1080px) {
+  .xmas-strip-inner {
+    flex-wrap: wrap;
+    gap: var(--sp-4);
+  }
+
+  .xmas-strip-left {
+    flex: 1 1 100%;
+  }
+
+  .xmas-strip-deals {
+    flex: 1 1 auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .xmas-strip-inner {
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
+    gap: 16px;
+  }
+
+  .xmas-strip-left {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .xmas-icon-badge {
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+  }
+
+  .xmas-icon-badge svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .xmas-strip-sub {
+    font-size: 0.8rem;
+  }
+
+  .xmas-strip-deals {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .xmas-deal-card {
+    padding: 12px 6px 9px;
+    border-radius: 12px;
+  }
+
+  .xmas-deal-qty {
+    font-size: 0.62rem;
+    letter-spacing: 0.04em;
+  }
+
+  .xmas-deal-price {
+    font-size: 1.18rem;
+  }
+
+  .xmas-best-tag {
+    font-size: 0.52rem;
+    padding: 2px 6px;
+  }
+
+  .xmas-cta-btn {
+    width: 100%;
+    padding: 0.78rem 1.25rem;
+  }
+
+  .xmas-lights {
+    height: 10px;
+  }
+
+  .xmas-bulb {
+    width: 5px;
+    height: 5px;
+  }
+
+  .xmas-bulb:nth-child(n+11) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-strip::before,
+  .xmas-bulb,
+  .xmas-snowdot,
+  .xmas-bg-flake,
+  .xmas-star-dot,
+  .xmas-live-dot,
+  .xmas-marquee-track {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
    Winter Collection Strip
    ========================================================================== */
 .winter-strip {
