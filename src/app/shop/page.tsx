@@ -3,8 +3,8 @@ import { Suspense } from "react";
 import ShopClient from "./ShopClient";
 
 export const metadata: Metadata = {
-  title: "Shop Premium Sports Jerseys Online | Cricket, Football & Custom Jerseys | KitKart",
-  description: "Buy premium cricket jerseys, football jersey, esports jerseys, and custom team uniforms online at KitKart. High-quality sportswear, fast shipping, and affordable prices across India.",
+  title: "Shop Premium Sports Jerseys Online | Footbal & Custom Jerseys | KitKart",
+  description: "Buy premium football jersey, esports jerseys, and custom team uniforms online at KitKart. High-quality sportswear, fast shipping, and affordable prices across India.",
   keywords: "Sports Jerseys, Cricket Jersey, Football Jersey, Team Jerseys, Custom Jerseys, Sports Apparel India, Buy Jerseys Online, Premium Jerseys, KitKart",
 };
 
