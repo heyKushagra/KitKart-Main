@@ -1083,21 +1083,53 @@ h6 {
   margin: 0;
 }
 
-/* Bundle Pricing Cards */
-.xmas-strip-deals {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(98px, 1fr));
+/* Bundle Pricing Cards – Auto-Scrolling 6-Card Line */
+.xmas-deals-marquee {
+  position: relative;
+  flex: 1 1 380px;
+  min-width: 0;
+  width: 100%;
+  overflow: hidden;
+  padding: 14px 0 6px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+}
+
+.xmas-deals-track {
+  display: flex;
+  width: max-content;
+  animation: xmasDealsScroll 24s linear infinite;
+}
+
+.xmas-deals-marquee:hover .xmas-deals-track,
+.xmas-deals-marquee:focus-within .xmas-deals-track {
+  animation-play-state: paused;
+}
+
+.xmas-deals-group {
+  display: flex;
+  align-items: stretch;
   gap: 10px;
-  flex-shrink: 0;
+  padding-right: 10px;
+}
+
+@keyframes xmasDealsScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
 .xmas-deal-card {
   position: relative;
+  flex: 0 0 132px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 12px 14px 10px;
+  padding: 12px 10px 10px;
   border-radius: 14px;
   background: rgba(11, 15, 13, 0.72);
   border: 1px solid rgba(255, 255, 255, 0.14);
@@ -1113,6 +1145,16 @@ h6 {
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35), 0 0 16px rgba(197, 160, 89, 0.18);
 }
 
+.xmas-deal-full {
+  background: rgba(8, 22, 18, 0.78);
+  border-color: rgba(52, 211, 153, 0.28);
+}
+
+.xmas-deal-full:hover {
+  border-color: rgba(110, 231, 183, 0.75);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35), 0 0 16px rgba(16, 185, 129, 0.22);
+}
+
 .xmas-deal-featured {
   background: linear-gradient(155deg, rgba(185, 28, 28, 0.32) 0%, rgba(197, 160, 89, 0.22) 100%);
   border: 1px solid rgba(234, 179, 8, 0.72);
@@ -1122,6 +1164,32 @@ h6 {
 .xmas-deal-featured:hover {
   border-color: #fde68a;
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4), 0 0 24px rgba(234, 179, 8, 0.35);
+}
+
+.xmas-deal-full.xmas-deal-featured {
+  background: linear-gradient(155deg, rgba(16, 185, 129, 0.28) 0%, rgba(197, 160, 89, 0.22) 100%);
+  border: 1px solid rgba(110, 231, 183, 0.65);
+  box-shadow: 0 0 22px rgba(16, 185, 129, 0.2), 0 0 16px rgba(197, 160, 89, 0.18);
+}
+
+.xmas-deal-full.xmas-deal-featured:hover {
+  border-color: #a7f3d0;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4), 0 0 24px rgba(52, 211, 153, 0.35);
+}
+
+.xmas-deal-type {
+  font-family: var(--ff-heading);
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #f3d68a;
+  margin-bottom: 3px;
+  white-space: nowrap;
+}
+
+.xmas-deal-type-full {
+  color: #6ee7b7;
 }
 
 .xmas-best-tag {
@@ -1279,8 +1347,8 @@ h6 {
     flex: 1 1 100%;
   }
 
-  .xmas-strip-deals {
-    flex: 1 1 auto;
+  .xmas-deals-marquee {
+    flex: 1 1 60%;
   }
 }
 
@@ -1290,7 +1358,7 @@ h6 {
     align-items: stretch;
     padding-top: 1.25rem;
     padding-bottom: 1.25rem;
-    gap: 16px;
+    gap: 14px;
   }
 
   .xmas-strip-left {
@@ -1313,14 +1381,28 @@ h6 {
     font-size: 0.8rem;
   }
 
-  .xmas-strip-deals {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .xmas-deals-marquee {
+    flex: none;
+    width: 100%;
+    padding: 13px 0 4px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+  }
+
+  .xmas-deals-group {
     gap: 8px;
+    padding-right: 8px;
   }
 
   .xmas-deal-card {
-    padding: 12px 6px 9px;
+    flex: 0 0 124px;
+    padding: 12px 8px 9px;
     border-radius: 12px;
+  }
+
+  .xmas-deal-type {
+    font-size: 0.5rem;
+    letter-spacing: 0.04em;
   }
 
   .xmas-deal-qty {
@@ -1363,8 +1445,15 @@ h6 {
   .xmas-bg-flake,
   .xmas-star-dot,
   .xmas-live-dot,
-  .xmas-marquee-track {
+  .xmas-marquee-track,
+  .xmas-deals-track {
     animation: none;
+  }
+
+  .xmas-deals-marquee {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 }
 

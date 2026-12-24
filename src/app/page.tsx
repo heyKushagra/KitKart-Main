@@ -24,6 +24,15 @@ interface Product {
 const LOCAL_PRODUCTS: Product[] = [
 ];
 
+const XMAS_DEALS = [
+  { key: "master-1", type: "Master", variant: "master", qty: "1 Jersey", price: "₹349", featured: false, href: "/shop?category=Master%20Version" },
+  { key: "master-2", type: "Master", variant: "master", qty: "2 Jerseys", price: "₹699", featured: false, href: "/shop?category=Master%20Version" },
+  { key: "master-3", type: "Master", variant: "master", qty: "3 Jerseys", price: "₹999", featured: true, href: "/shop?category=Master%20Version" },
+  { key: "full-1", type: "Master Full Sleeve", variant: "full", qty: "1 Jersey", price: "₹499", featured: false, href: "/shop?category=Master%20Version" },
+  { key: "full-2", type: "Master Full Sleeve", variant: "full", qty: "2 Jerseys", price: "₹799", featured: false, href: "/shop?category=Master%20Version" },
+  { key: "full-3", type: "Master Full Sleeve", variant: "full", qty: "3 Jerseys", price: "₹1099", featured: true, href: "/shop?category=Master%20Version" },
+];
+
 export default function Home() {
   const [products, setProducts] = useState<Product[]>(LOCAL_PRODUCTS);
   const [loading, setLoading] = useState(true);
@@ -303,25 +312,33 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="xmas-strip-deals">
-            <Link href="/shop?category=Master%20Version" className="xmas-deal-card">
-              <span className="xmas-deal-qty">1 Jersey</span>
-              <span className="xmas-deal-price">₹349</span>
-              <span className="xmas-deal-note">Only</span>
-            </Link>
-
-            <Link href="/shop?category=Master%20Version" className="xmas-deal-card">
-              <span className="xmas-deal-qty">2 Jerseys</span>
-              <span className="xmas-deal-price">₹699</span>
-              <span className="xmas-deal-note">Only</span>
-            </Link>
-
-            <Link href="/shop?category=Master%20Version" className="xmas-deal-card xmas-deal-featured">
-              <span className="xmas-best-tag">Best Value</span>
-              <span className="xmas-deal-qty">3 Jerseys</span>
-              <span className="xmas-deal-price">₹999</span>
-              <span className="xmas-deal-note">Only</span>
-            </Link>
+          <div className="xmas-deals-marquee" aria-label="Christmas Jersey Bundle Deals">
+            <div className="xmas-deals-track">
+              {[0, 1].map((dup) => (
+                <div
+                  key={dup}
+                  className="xmas-deals-group"
+                  aria-hidden={dup === 1 ? "true" : undefined}
+                >
+                  {XMAS_DEALS.map((deal) => (
+                    <Link
+                      key={`${dup}-${deal.key}`}
+                      href={deal.href}
+                      tabIndex={dup === 1 ? -1 : undefined}
+                      className={`xmas-deal-card${deal.featured ? " xmas-deal-featured" : ""}${deal.variant === "full" ? " xmas-deal-full" : ""}`}
+                    >
+                      {deal.featured && <span className="xmas-best-tag">Best Value</span>}
+                      <span className={`xmas-deal-type${deal.variant === "full" ? " xmas-deal-type-full" : ""}`}>
+                        {deal.type}
+                      </span>
+                      <span className="xmas-deal-qty">{deal.qty}</span>
+                      <span className="xmas-deal-price">{deal.price}</span>
+                      <span className="xmas-deal-note">Only</span>
+                    </Link>
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
 
           <div className="xmas-strip-right">
