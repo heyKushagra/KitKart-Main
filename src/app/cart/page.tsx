@@ -5,6 +5,12 @@ import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { calculateShippingCharge } from "@/lib/shipping";
+// [CHRISTMAS SALE] Remove this import when disabling/deleting the sale
+import {
+  calculateChristmasDiscount,
+  fetchCartProductMeta,
+  type ProductMeta,
+} from "@/lib/christmasSale";
 // import { initiateShiprocketCheckout } from "@/lib/shiprocket/checkout";
 
 type CartItem = {
@@ -21,6 +27,18 @@ export default function Cart() {
   const [cart, setCart] = useState<CartItem[]>([]);
   const [loaded, setLoaded] = useState(false);
   const [isCheckingOut, setIsCheckingOut] = useState(false);
+  // [CHRISTMAS SALE] Remove this state + useEffect below after the sale ends
+  const [productMetaMap, setProductMetaMap] = useState<Record<string, ProductMeta>>({});
+
+  useEffect(() => {
+    let active = true;
+    fetchCartProductMeta(cart).then((meta) => {
+      if (active) setProductMetaMap(meta);
+    });
+    return () => {
+      active = false;
+    };
+  }, [cart]);
 
   useEffect(() => {
     const loadCart = () => {
@@ -76,7 +94,9 @@ export default function Cart() {
     0
   );
   const shipping = calculateShippingCharge(subtotal);
-  const total = subtotal + shipping;
+  // [CHRISTMAS SALE] Set christmasSale.discount to 0 (or remove) after the sale ends
+  const christmasSale = calculateChristmasDiscount(cart, productMetaMap);
+  const total = Math.max(0, subtotal + shipping - christmasSale.discount);
 
   return (
     <div style={{ paddingTop: "80px" }}>
@@ -203,6 +223,13 @@ export default function Cart() {
                   <span>Estimated Shipping</span>
                   <span>{shipping === 0 ? <span style={{ color: "var(--clr-primary, #25D366)", fontWeight: "bold" }}>FREE</span> : `₹${shipping}`}</span>
                 </div>
+                {/* [CHRISTMAS SALE] Remove this block after the sale ends */}
+                {christmasSale.discount > 0 && (
+                  <div className="summary-row" style={{ color: "var(--clr-primary, #25D366)", fontWeight: 600 }}>
+                    <span>{christmasSale.label}</span>
+                    <span>-₹{christmasSale.discount.toLocaleString("en-IN")}</span>
+                  </div>
+                )}
 
                 <div className="summary-row total-row">
                   <span>Total</span>

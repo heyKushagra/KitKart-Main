@@ -8,6 +8,12 @@ import { useAuth } from "@/context/AuthContext";
 import { db } from "@/lib/firebase";
 import { collection, serverTimestamp, runTransaction, doc, updateDoc } from "firebase/firestore";
 import { calculateShippingCharge } from "@/lib/shipping";
+// [CHRISTMAS SALE] Remove this import when disabling/deleting the sale
+import {
+  calculateChristmasDiscount,
+  fetchCartProductMeta,
+  type ProductMeta,
+} from "@/lib/christmasSale";
 
 interface CartItem {
   id: string;
@@ -57,6 +63,8 @@ export default function Checkout() {
 
   const [couponCode, setCouponCode] = useState("");
   const [discountAmount, setDiscountAmount] = useState(0);
+  // [CHRISTMAS SALE] Remove this state + useEffect below after the sale ends
+  const [productMetaMap, setProductMetaMap] = useState<Record<string, ProductMeta>>({});
 
   const applyCoupon = () => {
     // Example: You can change "KITKART10" to any keyword, and adjust the discount math (e.g., subtotal * 0.1 for 10% off)
@@ -139,6 +147,17 @@ export default function Checkout() {
     return () => window.removeEventListener("cart_updated", loadCart);
   }, []);
 
+  // [CHRISTMAS SALE] Fetch Firestore product categories for bundle discount
+  useEffect(() => {
+    let active = true;
+    fetchCartProductMeta(cart).then((meta) => {
+      if (active) setProductMetaMap(meta);
+    });
+    return () => {
+      active = false;
+    };
+  }, [cart]);
+
   const showToast = (type: "success" | "error", message: string) => {
     const id = Date.now().toString();
     setToasts((prev) => [...prev, { id, type, message }]);
@@ -162,7 +181,10 @@ export default function Checkout() {
   // Totals calculations
   const subtotal = cart.reduce((acc, item) => acc + item.price * item.quantity, 0);
   const shipping = calculateShippingCharge(subtotal);
-  const total = subtotal + shipping - discountAmount;
+  // [CHRISTMAS SALE] Remove christmasSale & use discountAmount directly after the sale ends
+  const christmasSale = calculateChristmasDiscount(cart, productMetaMap);
+  const totalDiscount = Math.min(subtotal, discountAmount + christmasSale.discount);
+  const total = Math.max(0, subtotal + shipping - totalDiscount);
 
   useEffect(() => {
     if (total <= 149 && paymentMethod === "partial_cod") {
@@ -354,10 +376,17 @@ export default function Checkout() {
           shipping: shipping,
           shipping_charge: shipping,
           final_total: total,
-          discount: discountAmount,
-          discountName: discountAmount > 0 ? couponCode : "",
-          discountValue: discountAmount,
-          discountAmount: discountAmount,
+          discount: totalDiscount,
+          discountName:
+            christmasSale.discount > 0 && discountAmount > 0
+              ? `${christmasSale.label} + ${couponCode}`
+              : christmasSale.discount > 0
+                ? christmasSale.label
+                : discountAmount > 0
+                  ? couponCode
+                  : "",
+          discountValue: totalDiscount,
+          discountAmount: totalDiscount,
           couponCode: discountAmount > 0 ? couponCode : "",
           totalAmount: total,
           paymentMethod: method,
@@ -695,6 +724,13 @@ export default function Checkout() {
                   <span>Shipping</span>
                   <span>{shipping === 0 ? <span style={{ color: "var(--clr-primary, #25D366)", fontWeight: "bold" }}>FREE</span> : `₹${shipping}`}</span>
                 </div>
+                {/* [CHRISTMAS SALE] Remove this block after the sale ends */}
+                {christmasSale.discount > 0 && (
+                  <div className="calc-row discount-row" style={{ color: "var(--clr-primary, #25D366)", fontWeight: 600 }}>
+                    <span>{christmasSale.label}</span>
+                    <span>-₹{christmasSale.discount.toLocaleString("en-IN")}</span>
+                  </div>
+                )}
                 {discountAmount > 0 && (
                   <div className="calc-row discount-row" style={{ color: "var(--clr-primary, #25D366)" }}>
                     <span>Discount ({couponCode})</span>
